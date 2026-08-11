@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPAS — Ilmu Pengetahuan Alam dan Sosial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF0E3;
+    --paper-dark:#E1E4D2;
+    --ink:#1F2A1A;
+    --forest:#2B5236;
+    --forest-deep:#1D3A26;
+    --moss:#7C9A5E;
+    --sky:#316B87;
+    --sky-deep:#204A5F;
+    --gold:#E3A73B;
+    --coral:#C1523A;
+    --line: rgba(31,42,26,0.14);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Space Grotesk', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 37px,
+      var(--line) 38px
+    );
+    background-attachment:local;
+  }
+
+  h1,h2,h3{
+    font-family:'Bricolage Grotesque', sans-serif;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  /* ---------- utility: tape ---------- */
+  .tape{
+    position:absolute;
+    width:96px; height:34px;
+    background:rgba(227,167,59,0.55);
+    border:1px dashed rgba(31,42,26,0.35);
+    box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  /* ---------- header / nav ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1080px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800; font-size:1.25rem;
+  }
+  .brand-mark{
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--forest);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--paper); font-size:1rem;
+    border:2px solid var(--ink);
+  }
+  nav.links{
+    display:flex; gap:26px;
+    font-size:0.92rem; font-weight:500;
+  }
+  nav.links a{
+    position:relative;
+    padding-bottom:3px;
+  }
+  nav.links a:after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:2px; background:var(--gold);
+    transition:width 0.25s ease;
+  }
+  nav.links a:hover:after{width:100%;}
+  nav.links a:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-cta:focus-visible{
+    outline:3px solid var(--sky); outline-offset:3px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:70px 0 90px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--forest-deep);
+    background:rgba(124,154,94,0.22);
+    border:1px solid var(--moss);
+    padding:6px 14px; border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.8rem, 6vw, 4.6rem);
+    font-weight:800;
+    color:var(--forest-deep);
+  }
+  .hero h1 .sub{
+    display:block;
+    font-size:clamp(1.2rem, 2.4vw, 1.7rem);
+    font-weight:500;
+    color:var(--sky-deep);
+    margin-top:8px;
+    font-family:'Space Grotesk', sans-serif;
+  }
+  .hero p.lede{
+    margin-top:22px;
+    max-width:46ch;
+    font-size:1.05rem;
+    color:#3A4433;
+  }
+  .hero-cta{
+    display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;
+  }
+  .btn-primary, .btn-secondary, .btn-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600; font-size:0.95rem;
+    border-radius:10px;
+    cursor:pointer;
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn-primary{
+    background:var(--forest);
+    color:var(--paper);
+    border:2px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn-secondary{
+    background:transparent;
+    color:var(--ink);
+    border:2px solid var(--ink);
+  }
+  .btn-secondary:hover{ background:var(--paper-dark); }
+
+  /* hero specimen stack */
+  .specimen-stack{
+    position:relative;
+    height:340px;
+  }
+  .card-spec{
+    position:absolute;
+    width:180px;
+    background:#fbf9f1;
+    border:1.5px solid var(--ink);
+    border-radius:6px;
+    padding:16px 16px 14px;
+    box-shadow:5px 6px 0 rgba(31,42,26,0.18);
+  }
+  .card-spec .icon{
+    font-size:1.6rem;
+  }
+  .card-spec h4{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-size:0.95rem;
+    margin-top:8px;
+    color:var(--forest-deep);
+  }
+  .card-spec span.tag{
+    display:block;
+    margin-top:5px;
+    font-family:'Caveat', cursive;
+    font-size:1.05rem;
+    color:var(--sky-deep);
+  }
+  .spec-1{ top:0; left:18px; transform:rotate(-7deg); z-index:3; }
+  .spec-2{ top:70px; left:150px; transform:rotate(5deg); z-index:2; background:#f5f2e6;}
+  .spec-3{ top:190px; left:40px; transform:rotate(-3deg); z-index:1; background:#eef2e4;}
+  .specimen-stack .tape{ top:-10px; left:52px; transform:rotate(-8deg); }
+
+  /* torn edge divider */
+  .torn{
+    height:34px;
+    background:var(--paper-dark);
+    clip-path:polygon(0% 100%, 3% 40%, 7% 100%, 11% 45%, 15% 100%, 19% 35%, 23% 100%, 27% 42%, 31% 100%, 35% 38%, 39% 100%, 43% 45%, 47% 100%, 51% 40%, 55% 100%, 59% 44%, 63% 100%, 67% 36%, 71% 100%, 75% 42%, 79% 100%, 83% 38%, 87% 100%, 91% 44%, 95% 100%, 99% 40%, 100% 100%);
+  }
+
+  /* ---------- about / catatan lapangan ---------- */
+  .tentang{
+    background:var(--paper-dark);
+    padding:70px 0 80px;
+    position:relative;
+  }
+  .tentang .wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:50px;
+    align-items:start;
+  }
+  .field-label{
+    font-family:'Caveat', cursive;
+    font-size:1.4rem;
+    color:var(--coral);
+    transform:rotate(-2deg);
+    display:inline-block;
+  }
+  .tentang h2{
+    font-size:clamp(1.9rem,3.6vw,2.6rem);
+    color:var(--forest-deep);
+    margin-top:6px;
+  }
+  .tentang .note-block{
+    background:#fbf9f1;
+    border:1.5px solid var(--ink);
+    border-radius:8px;
+    padding:26px 26px;
+    box-shadow:5px 5px 0 rgba(31,42,26,0.15);
+    font-size:1rem;
+  }
+  .tentang .note-block strong{color:var(--sky-deep);}
+
+  /* ---------- materi / stamp grid ---------- */
+  .materi{ padding:80px 0 70px; }
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 46px;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem,3.6vw,2.6rem);
+    color:var(--forest-deep);
+  }
+  .section-head p{
+    margin-top:12px;
+    color:#3A4433;
+  }
+  .stamp-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .stamp{
+    position:relative;
+    background:#fbf9f1;
+    border:2px dashed var(--ink);
+    border-radius:10px;
+    padding:24px 20px 22px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stamp:nth-child(odd){ transform:rotate(-1.4deg); }
+  .stamp:nth-child(even){ transform:rotate(1.4deg); }
+  .stamp:hover{
+    transform:rotate(0deg) translateY(-4px);
+    box-shadow:0 10px 18px rgba(31,42,26,0.14);
+  }
+  .stamp .icon{
+    width:46px; height:46px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.35rem;
+    color:#fff;
+    margin-bottom:14px;
+  }
+  .stamp h3{
+    font-size:1.12rem;
+    color:var(--forest-deep);
+    margin-bottom:8px;
+  }
+  .stamp p{ font-size:0.92rem; color:#3A4433; }
+  .stamp .no{
+    position:absolute; top:16px; right:18px;
+    font-family:'Caveat', cursive;
+    font-size:1.15rem;
+    color:var(--coral);
+  }
+
+  .c1 .icon{background:var(--moss);}
+  .c2 .icon{background:var(--sky);}
+  .c3 .icon{background:var(--gold);}
+  .c4 .icon{background:var(--sky-deep);}
+  .c5 .icon{background:var(--coral);}
+  .c6 .icon{background:var(--forest);}
+
+  /* ---------- manfaat ---------- */
+  .manfaat{
+    background:var(--forest-deep);
+    color:var(--paper);
+    padding:80px 0;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 37px, rgba(255,255,255,0.05) 38px);
+  }
+  .manfaat .section-head h2{ color:var(--paper); }
+  .manfaat .section-head p{ color:rgba(238,240,227,0.75); }
+  .manfaat-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    margin-top:10px;
+  }
+  .manfaat-item{
+    border-left:3px solid var(--gold);
+    padding-left:18px;
+  }
+  .manfaat-item h3{
+    font-size:1.1rem;
+    margin-bottom:8px;
+  }
+  .manfaat-item p{
+    font-size:0.92rem;
+    color:rgba(238,240,227,0.78);
+  }
+
+  /* ---------- cta ---------- */
+  .cta{
+    padding:90px 0;
+    text-align:center;
+    position:relative;
+  }
+  .cta .wrap{ max-width:600px; }
+  .cta h2{
+    font-size:clamp(2rem,4vw,2.8rem);
+    color:var(--forest-deep);
+  }
+  .cta p{
+    margin:16px 0 30px;
+    color:#3A4433;
+  }
+  .cta .tape{ top:0; left:calc(50% - 48px); transform:rotate(-3deg); }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:2px solid var(--ink);
+    padding:32px 0;
+    background:var(--paper-dark);
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+  }
+  footer .brand{ font-size:1rem; }
+  footer small{ color:#5B6553; font-size:0.85rem; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:800px){
+    nav.links{ display:none; }
+    .hero .wrap{ grid-template-columns:1fr; }
+    .specimen-stack{ height:260px; margin-top:20px; }
+    .card-spec{ width:150px; padding:12px 14px; }
+    .spec-2{ left:auto; right:10px; }
+    .tentang .wrap{ grid-template-columns:1fr; }
+    .stamp-grid{ grid-template-columns:1fr 1fr; }
+    .manfaat-grid{ grid-template-columns:1fr; gap:24px; }
+  }
+  @media (max-width:520px){
+    .stamp-grid{ grid-template-columns:1fr; }
+    .hero-cta{ flex-direction:column; align-items:stretch; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-mark">🌿</span>
+      IPAS
+    </div>
+    <nav class="links">
+      <a href="#tentang">Tentang</a>
+      <a href="#materi">Materi</a>
+      <a href="#manfaat">Manfaat</a>
+      <a href="#gabung">Gabung</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">📓 Buku Jelajah Siswa</span>
+      <h1>IPAS
+        <span class="sub">Ilmu Pengetahuan Alam dan Sosial</span>
+      </h1>
+      <p class="lede">Satu mata pelajaran, dua dunia: alam yang kita amati dan masyarakat tempat kita hidup. Yuk amati, tanya, dan pahami hubungan antara keduanya lewat petualangan belajar yang seru.</p>
+      <div class="hero-cta">
+        <a href="#materi" class="btn-primary">Mulai Menjelajah</a>
+        <a href="#tentang" class="btn-secondary">Apa itu IPAS?</a>
+      </div>
+    </div>
+
+    <div class="specimen-stack">
+      <div class="tape"></div>
+      <div class="card-spec spec-1">
+        <div class="icon">🌍</div>
+        <h4>Bumi & Antariksa</h4>
+        <span class="tag">diamati ✓</span>
+      </div>
+      <div class="card-spec spec-2">
+        <div class="icon">🤝</div>
+        <h4>Masyarakat</h4>
+        <span class="tag">dicatat ✓</span>
+      </div>
+      <div class="card-spec spec-3">
+        <div class="icon">🌱</div>
+        <h4>Makhluk Hidup</h4>
+        <span class="tag">ditemukan ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="torn"></div>
+
+<section class="tentang" id="tentang">
+  <div class="wrap">
+    <div>
+      <span class="field-label">Catatan Lapangan</span>
+      <h2>Apa itu IPAS?</h2>
+    </div>
+    <div class="note-block">
+      <p>IPAS menggabungkan <strong>Ilmu Pengetahuan Alam (IPA)</strong> dan <strong>Ilmu Pengetahuan Sosial (IPS)</strong> menjadi satu mata pelajaran yang utuh. Alih-alih belajar alam dan masyarakat secara terpisah, siswa diajak melihat bagaimana keduanya saling terhubung — misalnya bagaimana cuaca memengaruhi mata pencaharian, atau bagaimana kebiasaan masyarakat memengaruhi lingkungan.</p>
+      <p style="margin-top:14px;">Lewat pengamatan, pertanyaan, dan diskusi, siswa dilatih berpikir seperti ilmuwan sekaligus peka terhadap kehidupan sosial di sekitarnya.</p>
+    </div>
+  </div>
+</section>
+
+<section class="materi" id="materi">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="field-label">Koleksi Materi</span>
+      <h2>Enam Area Penjelajahan</h2>
+      <p>Setiap topik jadi satu "spesimen" yang bisa kamu pelajari, amati, dan diskusikan.</p>
+    </div>
+
+    <div class="stamp-grid">
+      <div class="stamp c1">
+        <span class="no">01</span>
+        <div class="icon">🌱</div>
+        <h3>Makhluk Hidup & Lingkungan</h3>
+        <p>Mengenal ciri makhluk hidup dan bagaimana mereka beradaptasi dengan lingkungannya.</p>
+      </div>
+      <div class="stamp c2">
+        <span class="no">02</span>
+        <div class="icon">🌍</div>
+        <h3>Bumi dan Antariksa</h3>
+        <p>Menjelajahi bumi, cuaca, musim, hingga tata surya tempat kita tinggal.</p>
+      </div>
+      <div class="stamp c3">
+        <span class="no">03</span>
+        <div class="icon">⚡</div>
+        <h3>Energi & Perubahannya</h3>
+        <p>Memahami bentuk-bentuk energi dan bagaimana energi berubah di kehidupan sehari-hari.</p>
+      </div>
+      <div class="stamp c4">
+        <span class="no">04</span>
+        <div class="icon">🗺️</div>
+        <h3>Manusia, Tempat & Lingkungan</h3>
+        <p>Mempelajari bagaimana manusia berinteraksi dengan ruang dan lingkungan tempat tinggalnya.</p>
+      </div>
+      <div class="stamp c5">
+        <span class="no">05</span>
+        <div class="icon">🏺</div>
+        <h3>Sejarah & Budaya</h3>
+        <p>Menelusuri jejak masa lalu dan keragaman budaya yang membentuk masyarakat kita.</p>
+      </div>
+      <div class="stamp c6">
+        <span class="no">06</span>
+        <div class="icon">🤝</div>
+        <h3>Ekonomi & Kesejahteraan</h3>
+        <p>Mengenal kebutuhan, kegiatan ekonomi, dan cara masyarakat memenuhi kesejahteraannya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manfaat" id="manfaat">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kenapa IPAS Penting?</h2>
+      <p>Bukan sekadar hafalan — IPAS melatih cara berpikir yang terpakai seumur hidup.</p>
+    </div>
+    <div class="manfaat-grid">
+      <div class="manfaat-item">
+        <h3>🔍 Berpikir Kritis</h3>
+        <p>Melatih siswa mengamati fenomena, mencari pola, dan memahami sebab-akibat di sekitarnya.</p>
+      </div>
+      <div class="manfaat-item">
+        <h3>🌎 Peduli Lingkungan</h3>
+        <p>Menumbuhkan kesadaran tentang dampak tindakan manusia terhadap alam dan bumi.</p>
+      </div>
+      <div class="manfaat-item">
+        <h3>🧭 Paham Masyarakat</h3>
+        <p>Mengenal keragaman budaya, sejarah, dan kehidupan ekonomi di lingkungan sekitar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="gabung">
+  <div class="wrap">
+    <div class="tape"></div>
+    <h2>Siap Memulai Jelajahmu?</h2>
+    <p>Ambil buku catatanmu, siapkan rasa ingin tahu, dan mari mulai mengamati dunia di sekitar kita.</p>
+    <a href="#" class="btn-primary">Gabung Kelas IPAS</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" style="width:28px;height:28px;font-size:0.85rem;">🌿</span>
+      IPAS — Ilmu Pengetahuan Alam dan Sosial
+    </div>
+    <small>Belajar alam dan masyarakat, satu jelajah sekaligus.</small>
+  </div>
+</footer>
+
+</body>
+</html>
